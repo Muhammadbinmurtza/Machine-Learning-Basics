@@ -1,0 +1,34 @@
+from sklearn.neighbors import KNeighborsClassifier 
+
+
+"""
+check nearest points 
+k value in odd number
+
+"""
+
+x = [
+    [180,7], # [weight,size]
+    [200,7.5],
+    [250,8],
+    [300,8.5],
+    [330,9],
+    [350,9.5]
+]
+
+# 0 = Apple , 1 = Orange
+y = [0,0,0,1,1,1]
+
+model = KNeighborsClassifier(n_neighbors= 3)
+
+model.fit(x,y)
+
+weight = float(input("Enter the weight in grams :"))
+size = float(input("\nEnter the size in cm :"))
+
+prediction = model.predict([[weight,size]])[0]
+
+if prediction == 0:
+    print("This is likely an Apple")
+else:
+    print("This is likely an Orange")
